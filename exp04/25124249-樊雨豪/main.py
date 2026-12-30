@@ -1,12 +1,4 @@
 """实验4 证据辅助 RAG 核心入口：双轨检索、可选生成、指标汇总。
-
-假设演示材料已准备好：
-    python main.py
-    python main.py --backend milvus --milvus-path outputs/lab4-index.db \
-        --paragraphs ... --questions ... --evidence verified.json --model 模型名
-    python main.py evaluate --logs outputs/main-run/logs.jsonl \
-        --questions ... --grades grades.jsonl
-
 普通 RAG（baseline）取共享 Top-10 的前 3 段；
 知识辅助 RAG（enhanced）只对共享 Top-10 中命中已核验证据的段落加 boost，
 加分上限为 --boost，同一段落命中多个实体不叠加；无命中时回退到 baseline。
